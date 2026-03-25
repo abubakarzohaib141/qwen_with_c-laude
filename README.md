@@ -72,21 +72,14 @@ claude --version
 npm install -g claude-code-router
 ```
 
-Verify:
 
-```bash
-ccr --version
-```
-
----
 
 ## Step 3 — Get Your Qwen Access Token
 
-1. Go to [portal.qwen.ai](https://portal.qwen.ai) and sign in (or create a free account)
-2. In your terminal, run:
+1. Open Terminal And Run This commmand
 
 ```bash
-qwen login
+qwen
 ```
 
 3. A browser window will open — log in and authorize the CLI
@@ -94,12 +87,12 @@ qwen login
 
 **macOS / Linux:**
 ```
-~/.qwen/auth.json
+~/.qwen/oauth_creds.json
 ```
 
 **Windows:**
 ```
-%USERPROFILE%\.qwen\auth.json
+%USERPROFILE%\.qwen\oauth_creds.json
 ```
 
 5. Open the file — it will look like this:
@@ -132,28 +125,32 @@ Create the config file:
 
 ```bash
 cat > ~/.claude-code-router/config.json << 'EOF'
-{
-  "LOG": true,
-  "LOG_LEVEL": "info",
-  "HOST": "127.0.0.1",
-  "PORT": 3456,
-  "API_TIMEOUT_MS": 600000,
-  "Providers": [
-    {
-      "name": "qwen",
-      "api_base_url": "https://portal.qwen.ai/v1/chat/completions",
-      "api_key": "YOUR_QWEN_ACCESS_TOKEN_HERE",
-      "models": ["qwen-coder"]
-    }
-  ],
-  "Router": {
-    "default": "qwen,qwen-coder",
-    "background": "qwen,qwen-coder",
-    "think": "qwen,qwen-coder",
-    "longContext": "qwen,qwen-coder",
-    "longContextThreshold": 60000,
-    "webSearch": "qwen,qwen-coder"
-  }
+{  
+  "LOG": true,  
+  "LOG_LEVEL": "info",  
+  "HOST": "127.0.0.1",  
+  "PORT": 3456,  
+  "API_TIMEOUT_MS": 600000,  
+  "Providers": [  
+    {  
+      "name": "qwen",  
+      "api_base_url": "https://portal.qwen.ai/v1/chat/completions",  
+      "api_key": "YOUR_ACESS_TOKEN_HERE",  
+      "models": [  
+        "qwen3-coder-plus",  
+        "qwen3-coder-plus",  
+        "qwen3-coder-plus"  
+      ]  
+    }  
+  ],  
+  "Router": {  
+    "default": "qwen,qwen3-coder-plus",  
+    "background": "qwen,qwen3-coder-plus",  
+    "think": "qwen,qwen3-coder-plus",  
+    "longContext": "qwen,qwen3-coder-plus",  
+    "longContextThreshold": 60000,  
+    "webSearch": "qwen,qwen3-coder-plus"  
+  }  
 }
 EOF
 ```
