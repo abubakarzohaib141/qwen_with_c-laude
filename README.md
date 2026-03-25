@@ -289,10 +289,5 @@ export ANTHROPIC_BASE_URL=http://127.0.0.1:3456
 ## 📚 Resources
 
 - [Claude Code Official Docs](https://docs.anthropic.com/en/docs/claude-code/overview)
-- [Qwen Portal](https://portal.qwen.ai)
 - [claude-code-router on GitHub](https://github.com/musistudio/claude-code-router)
 - [QwenLM / qwen-code](https://github.com/QwenLM/qwen-code)
-
----
-
-*Guide maintained by [subhankaladi](https://github.com/subhankaladi). PRs and issues welcome!*
